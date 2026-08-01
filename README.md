@@ -1,5 +1,8 @@
 # 302
 
+> Follow the build as it happens in [`devlog/`](devlog/) — dated, plain-language
+> writeups of what was built, what worked, and what didn't, each session.
+
 **302** is an open-ended, long-term project to build a biologically-grounded
 neural simulator entirely from scratch — starting from a single
 mathematically real neuron and working up, phase by phase, to a simulation
@@ -31,7 +34,7 @@ next (Phase 2: small networks of connected HH neurons).
 
 ## Project structure
 
-```
+```text
 core/          Neuron & synapse math. Meant to be swappable/upgradeable —
                Phase 1 is Hodgkin-Huxley; later phases may add simplified
                models (e.g. integrate-and-fire) for large-scale network runs.
