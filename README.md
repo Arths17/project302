@@ -28,9 +28,21 @@ membrane voltage under injected current, and validate that the model
 reproduces the textbook signature of an excitable membrane: a hard spiking
 threshold, full-height action potentials above it, and silence below it.
 
-See [`devlog/2026-07-31-phase1-hodgkin-huxley.md`](devlog/2026-07-31-phase1-hodgkin-huxley.md)
-for the full writeup, and the roadmap at the bottom of that entry for what's
-next (Phase 2: small networks of connected HH neurons).
+See [`devlog/2026-07-31-phase1-hodgkin-huxley.md`](devlog/2026-07-31-phase1-hodgkin-huxley.md).
+
+**Phase 2: small networks of coupled neurons.** ✅ Working.
+
+Two-neuron toy networks connected by a continuous kinetic chemical synapse
+(excitatory or inhibitory, same equations, different reversal potential) or
+a gap junction, integrated jointly with RK4 so synapse and neuron dynamics
+stay consistent within every sub-step. Validated that excitation reliably
+triggers postsynaptic spikes, inhibition suppresses spiking that would
+otherwise happen from a real competing drive, and gap junctions measurably
+depolarize a coupled neuron with no direct input of its own.
+
+See [`devlog/2026-07-31-phase2-small-networks.md`](devlog/2026-07-31-phase2-small-networks.md)
+for the full writeup, and the roadmap at the bottom for what's next
+(Phase 3: multi-neuron structures and a first look at real connectome data).
 
 ## Project structure
 
@@ -79,6 +91,15 @@ Tune channel conductances to see how spike shape changes:
 
 ```bash
 python -m experiments.phase1_single_neuron.run --current 10 --g_na 80 --g_k 20
+```
+
+Run the Phase 2 two-neuron network experiment (plots both neurons' voltage
+traces under the chosen coupling type):
+
+```bash
+python -m experiments.phase2_small_network.run --topology excitatory
+python -m experiments.phase2_small_network.run --topology inhibitory
+python -m experiments.phase2_small_network.run --topology gap
 ```
 
 Plots are saved to `outputs/` (gitignored — regenerate anytime).
